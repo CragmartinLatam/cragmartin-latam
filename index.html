@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cragmartin LATAM</title>
 <meta name="claude:search" content="Sitio de una sola página de una empresa panameña que importa y distribuye alimentos y gestiona registros sanitarios en el MINSA para marcas y pequeños negocios. Diseño inspirado en etiquetas de envío y cajas de cartón: papel kraft, tinta oscura, sellos, etiquetas con código de barras, tablas de manifiesto y un formulario tipo orden de envío que abre WhatsApp.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -216,7 +221,7 @@ footer a:hover{color:#fff;text-decoration:underline}
 @media (max-width:900px){
   .hero-grid,.tags,.reg-grid,.why-grid,.contact-grid,.foot-grid{grid-template-columns:1fr}
   .hero-grid{gap:34px;padding-block:28px 44px}
-  .stage{order:-1;padding-bottom:70px;margin-inline:6px}
+  .stage{padding-bottom:64px;margin-inline:6px}
   .ship{left:6px;width:240px}
   .tagwrap:nth-child(n){transform:none}
   .docs{grid-template-columns:1fr}
@@ -303,8 +308,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .view[data-view="inicio"] .hero-grid{padding-block:28px 48px;gap:34px}
 }
 @media (prefers-reduced-motion:reduce){.view{animation:none}}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1 0 auto}
+footer{flex:none}
+
+@media (max-width:600px){
+  .ship{width:172px;left:2px;padding:8px 10px 7px;bottom:6px}
+  .ship .row:nth-child(4){display:none}
+  .ship dd{font-size:.95rem}
+  .ship .bar{height:20px;margin-top:6px}
+  .ship .code{font-size:8px}
+  .car-bar{justify-content:flex-end}
+  .car-bar #heroCap{display:none}
+  .view[data-view="inicio"] h1{font-size:clamp(2.3rem,11vw,3rem)}
+}
 </style>
 
+</head>
+<body>
 <header class="hero topbar">
   <div class="wrap">
     <nav class="nav" aria-label="Principal">
@@ -557,3 +578,5 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
